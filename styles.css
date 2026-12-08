@@ -1,0 +1,67 @@
+:root {
+  --bg: #f2f2f7; --card: #fff; --text: #1c1c1e; --muted: #636366;
+  --line: #e5e5ea; --accent: #0062d6; --danger: #c4281c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --card: #1c1c1e; --text: #f2f2f7; --muted: #9a9aa0;
+          --line: #38383a; --accent: #0a5fd0; --danger: #ff6961; }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  background: var(--bg); color: var(--text);
+  font: 17px/1.4 -apple-system, "SF Pro Text", "Helvetica Neue", Tahoma, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
+}
+.app { max-width: 420px; margin: 0 auto; padding: 32px 20px; }
+h1 { margin: 0 0 24px; font-size: 28px; font-weight: 700; }
+.card {
+  padding: 20px; border-radius: 20px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, .05);
+}
+.label, label { display: block; margin-bottom: 8px; font-size: 15px; color: var(--muted); }
+
+.field { position: relative; }
+input {
+  width: 100%; height: 56px; padding: 0 52px; text-align: center;
+  font-family: inherit; font-size: 28px; font-weight: 600; /* >=16px: no iOS focus zoom */
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-radius: 14px;
+  -webkit-appearance: none; appearance: none;
+}
+input::placeholder { color: var(--muted); opacity: .6; }
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 132, 255, .3); }
+input[aria-invalid="true"] { border-color: var(--danger); }
+.icon {
+  position: absolute; top: 6px; left: 6px; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent;
+  color: var(--muted); font-size: 28px; line-height: 1; cursor: pointer;
+}
+.icon:focus-visible, .primary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.hint { min-height: 20px; margin: 8px 0 0; font-size: 14px; color: var(--danger); }
+.result { margin-top: 12px; padding: 16px 0; text-align: center; border-top: 1px solid var(--line); }
+output {
+  display: block; font-size: 44px; font-weight: 700; line-height: 1.15;
+  word-break: break-all; font-variant-numeric: tabular-nums;
+}
+output.is-long { font-size: 28px; }
+output.is-empty { color: var(--muted); font-weight: 400; }
+
+.primary {
+  width: 100%; height: 50px; border: 0; border-radius: 14px; cursor: pointer;
+  font-family: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--accent);
+}
+.primary:active { opacity: .85; }
+.primary:disabled { opacity: .4; cursor: default; }
+.formula { margin: 20px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+@media (max-height: 420px) {
+  .app { padding: 12px 20px; }
+  h1 { margin-bottom: 12px; font-size: 22px; }
+  output { font-size: 32px; }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محاسبه‌گر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="محاسبه‌ی (عدد ÷ ۱٫۱۵) × ۰٫۹۰ با دقت کامل">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="محاسبه‌گر">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <h1>محاسبه‌گر</h1>
+  <section class="card">
+    <label for="amount">عدد ورودی</label>
+    <div class="field">
+      <input id="amount" type="text" inputmode="decimal" dir="ltr" placeholder="۰"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             aria-describedby="hint formula">
+      <button id="clear" class="icon" type="button" aria-label="پاک کردن" hidden>&times;</button>
+    </div>
+    <p id="hint" class="hint" role="status" aria-live="polite"></p>
+
+    <div class="result">
+      <span id="result-label" class="label">نتیجه</span>
+      <output id="result" for="amount" dir="ltr" aria-labelledby="result-label" class="is-empty">—</output>
+    </div>
+    <button id="copy" class="primary" type="button" aria-live="polite" disabled>کپی نتیجه</button>
+  </section>
+  <p id="formula" class="formula">نتیجه = (عدد ÷ ۱٫۱۵) × ۰٫۹۰</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
